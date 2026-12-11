@@ -473,8 +473,8 @@
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var a = document.createElement('a');
     if (isIOS) {
-      // iPhoneはダウンロード属性が効かず無反応になるため、連絡先データをそのまま開いて追加画面を出す
-      a.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(content);
+      // iPhoneはdata:形式の連絡先データを開けないため、実ファイル（.vcf）を開いて追加画面を出す
+      a.href = 'otsubo-teppei.vcf';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
